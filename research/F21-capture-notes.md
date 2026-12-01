@@ -42,9 +42,21 @@ Only two reads, both from the engine `12` (`22 40 2B`, `22 40 23`). ISTA's
 service-history screen did **not** read anything from the head unit or KOMBI, so what
 it shows is not coming from the car during that screen.
 
+## Tool32 + nbt.prg (head unit)
+
+Setup that made Tool32 work over ENET: `C:\EDIABAS\Bin\EDIABAS.ini`
+`[XEthernet] RemoteHost` = car IP (was 192.168.68.1), and the SGBD copied from
+ISTA's `...\ISTA\Ecu\nbt.prg` into EDIABAS `EcuPath` (`C:\EDIABAS\Ecu`).
+
+- NBT SGBD is `nbt.prg` (`nbtevo.prg` for NBT EVO, `hu_mgu.prg` for G-series).
+- `STATUS_LESEN` argument table (SG_Funktionen) has **no service history entry**.
+- `SERVICE_PARTNER_DATEN` = DID `D0D5` on `63`; answers NRC 0x78 first, then the
+  dealer contact card: "No valid Service Partner assigned." + "BMW"
+  (`03_tool32_nbt_service_partner.pcapng`). Not history.
+
 ## Next
 
 1. Confirm the dash odometer (expected ~243,0xx km) -> wire `1700`/`D10D` into Car mode.
-2. Service history read from the car: Tool32 job list for the NBT SGBD (`HU_NBT*`), run
-   its read-only service history job while capturing; or capture BlackBOX reading it.
+2. Service history read from the car: rest of the NBT job list; FEM SGBD
+   `status_lesen` arguments; or capture BlackBOX reading it.
 3. CBS: KOMBI `6210` (93 bytes) is a candidate; compare against ISTA's CBS screen.
