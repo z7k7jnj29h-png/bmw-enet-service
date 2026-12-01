@@ -117,6 +117,13 @@ def cmd_sim(args) -> int:
     return 0
 
 
+def cmd_gui(args) -> int:
+    from .gui.server import run
+    run(mode="demo" if args.demo else "car", host=args.host, bind=args.bind,
+        browser=args.browser)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="bmwsvc", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
@@ -162,6 +169,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("ecu", type=_int)
     sp.add_argument("hex", help='request bytes, e.g. "22 F1 90"')
     sp.set_defaults(func=cmd_raw)
+
+    sp = sub.add_parser("gui", help="open the service manager window")
+    sp.add_argument("--demo", action="store_true", help="start in demo mode")
+    sp.add_argument("--host")
+    sp.add_argument("--bind", default="")
+    sp.add_argument("--browser", action="store_true")
+    sp.set_defaults(func=cmd_gui)
 
     sp = sub.add_parser("sim", help="run the offline vehicle simulator")
     sp.add_argument("--listen", default="127.0.0.1")

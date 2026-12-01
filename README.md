@@ -11,12 +11,27 @@ TCP port 6801. DoIP (newer G-series) comes later.
 > other than default, ...). Writing arrives in phase 4, behind backups,
 > dry-run and read-back verification.
 
-## Install (Windows)
+![GUI](docs/img/gui.png)
+
+## Get the app (Windows)
+
+Download **`bmwsvc.exe`** from the GitHub Actions run (artifact
+`bmwsvc-windows`) or from a release. Double-click it. No Python needed. It
+opens its own window (uses Microsoft Edge WebView2, built into Windows 10/11).
+
+- **Demo** mode: invented data, safe for trying the UI.
+- **Car (ENET)** mode: connects and reads the VIN today; reading/writing
+  service history arrives once the head unit jobs are mapped (phase 2-4).
+- Backups, the audit log and captures go to `Documents\bmwsvc\`.
+
+To make a release: push a tag like `v0.2.0`; the workflow attaches the exe.
+
+## Develop (Windows)
 
 ```powershell
 py -3 -m venv .venv
 .venv\Scripts\activate
-pip install -e .[dev]
+pip install -e .[dev,gui]
 pytest
 ```
 
@@ -56,6 +71,8 @@ these files: they are how we check the transport and map the car's DIDs.
 | `info --ecu 40` | VIN plus standard identification DIDs of one ECU |
 | `read 40 F190 ...` | ReadDataByIdentifier |
 | `raw 40 "22 F1 90"` | One raw request (read-only services only) |
+| `gui` | Opens the service manager (`--demo`, `--browser`) |
 | `sim` | Offline simulator |
 
-See [docs/PLAN.md](docs/PLAN.md) for the roadmap.
+See [docs/PLAN.md](docs/PLAN.md) for the roadmap and
+[docs/RESEARCH.md](docs/RESEARCH.md) for where the data lives.

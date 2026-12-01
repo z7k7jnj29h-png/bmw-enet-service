@@ -3,7 +3,8 @@
 | Phase | Goal | Car access |
 |---|---|---|
 | 1 | HSFZ transport, discovery, ECU scan, read-only UDS, simulator, capture log | read |
-| 2 | Map service-history and CBS DIDs from ISTA/E-Sys captures (Wireshark) and EDIABAS module descriptions on the K-Tech laptop | read |
+| GUI | Desktop app (pywebview window, built to a single exe by CI): read, entry form, pending list, write with confirm + backup + verify, save/open/CSV. Demo backend done; car backend waits on phase 2-4 | - |
+| 2 | Map service-history (head unit) and CBS (KOMBI) jobs from ISTA/E-Sys captures (Wireshark) and EDIABAS module descriptions on the K-Tech laptop | read |
 | 3 | Read and decode service history + CBS, export JSON/CSV, raw byte backups | read |
 | 4 | Add service entries / reset CBS: forced backup, dry-run, read-back verify, audit log; test on a bench FEM first | write |
 | 5 | Desktop UI; DoIP transport for later G-series | - |
@@ -27,6 +28,7 @@
 
 - Wireshark capture (ENET adapter) while ISTA reads service history on the F21.
 - Same while ISTA reads CBS data.
-- EDIABAS module description names for FEM and KOMBI (from `C:\EDIABAS\Ecu`).
+- Which head unit the F21 has (CIC or NBT) - from the SVT in E-Sys.
+- The head unit and KOMBI SGBD job lists (Tool32) from `C:\EDIABAS\Ecu`.
   These BMW files stay on the laptop; the tool loads them, the repo does not
   include them.

@@ -10,10 +10,18 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
+gui = ["pywebview>=5"]
 dev = ["pytest>=7"]
+build = ["pywebview>=5", "pyinstaller>=6"]
 
 [project.scripts]
 bmwsvc = "bmwsvc.cli:main"
+
+[project.gui-scripts]
+bmwsvc-gui = "bmwsvc.app:main"
+
+[tool.setuptools.package-data]
+"bmwsvc.gui" = ["index.html"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
