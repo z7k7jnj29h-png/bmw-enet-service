@@ -98,6 +98,14 @@ class App:
 def make_handler(app: App):
     page = resources.files(__package__).joinpath("index.html").read_text("utf-8")
     page = page.replace("__TOKEN__", app.token)
+    # Bundled fonts/logo: a fixed whitelist read once, so no path ever
+    # reaches the filesystem from a request.
+    types = {".css": "text/css", ".woff2": "font/woff2", ".png": "image/png"}
+    assets = {}
+    for f in resources.files(__package__).joinpath("assets").iterdir():
+        ext = f.name[f.name.rfind("."):]
+        if ext in types:
+            assets[f.name] = (f.read_bytes(), types[ext])
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *a):  # keep the console quiet
@@ -113,8 +121,11 @@ def make_handler(app: App):
             self.wfile.write(body)
 
         def do_GET(self):
-            if self.path in ("/", "/index.html"):
+            path = self.path.split("?", 1)[0]
+            if path in ("/", "/index.html"):
                 self._send(200, page.encode(), "text/html; charset=utf-8")
+            elif path.startswith("/assets/") and path[8:] in assets:
+                self._send(200, assets[path[8:]][0], assets[path[8:]][1])
             else:
                 self._send(404, b"not found", "text/plain")
 
@@ -178,7 +189,7 @@ def run(mode: str = "car", host: str | None = None, bind: str = "",
         else:
             api = _JsApi(app.folder)
             api.window = webview.create_window(
-                "bmwsvc Service Manager", url, js_api=api, width=1440, height=900,
+                "K-Tech Service Manager", url, js_api=api, width=1440, height=900,
                 min_size=(900, 640), background_color="#0d0f12")
             webview.start()
     except KeyboardInterrupt:

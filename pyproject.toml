@@ -21,7 +21,7 @@ bmwsvc = "bmwsvc.cli:main"
 bmwsvc-gui = "bmwsvc.app:main"
 
 [tool.setuptools.package-data]
-"bmwsvc.gui" = ["index.html"]
+"bmwsvc.gui" = ["index.html", "assets/*"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

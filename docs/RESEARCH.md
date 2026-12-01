@@ -25,7 +25,7 @@ by the **head unit**, not the FEM/BDC.
 
 **Consequences for this tool**
 - The service-history module is the head unit (expected address 0x63).
-- The F21 2014 may have **CIC or NBT** depending on options; which one
+- The F21 2014 test car is **most likely NBT** (owner, to be confirmed); which unit
   decides the SGBD/jobs. Check in E-Sys/ISTA (SVT) or with `bmwsvc scan`.
 - Writes must append only, and take a full backup first (already enforced).
 - The exact head-unit jobs (names, DIDs, record format) are **not public**.

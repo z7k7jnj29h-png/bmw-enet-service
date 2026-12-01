@@ -15,7 +15,7 @@ F2X_EXPECTED = {
     0x40: "FEM_BODY (front electronics, vehicle order master)",
     0x56: "FZD (roof)",
     0x60: "KOMBI (instrument cluster, CBS master)",
-    0x63: "Head unit (CIC/NBT/NBT EVO, service history)",
+    0x63: "Head unit (NBT on the test F21 - confirm; service history)",
     0x78: "IHKA (climate)",
 }
 

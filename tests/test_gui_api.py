@@ -71,7 +71,11 @@ def test_car_mode_connects_but_read_not_supported_yet(tmp_path, monkeypatch):
 def test_http_requires_token(app):
     httpd, url = start_server(app)
     try:
-        assert "bmwsvc Service Manager" in urllib.request.urlopen(url).read().decode()
+        assert "K-Tech Service Manager" in urllib.request.urlopen(url).read().decode()
+        assert urllib.request.urlopen(url + "assets/logo.png").read()[:4] == b"\x89PNG"
+        for bad in ("assets/../server.py", "assets/nope.png", "assets/%2e%2e/server.py"):
+            with pytest.raises(urllib.error.HTTPError):
+                urllib.request.urlopen(url + bad)
         req = urllib.request.Request(url + "api/info", data=b"{}", method="POST")
         with pytest.raises(urllib.error.HTTPError) as e:
             urllib.request.urlopen(req)
