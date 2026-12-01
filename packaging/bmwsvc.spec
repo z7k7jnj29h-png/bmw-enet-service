@@ -13,5 +13,6 @@ exe = EXE(
     pyz, a.scripts, a.binaries, a.datas,
     name="bmwsvc",
     console=False,          # no black console window
+    icon="bmwsvc.ico",      # K-Tech "K" mark (taskbar, Explorer, Alt+Tab)
     upx=False,
 )

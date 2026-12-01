@@ -154,16 +154,26 @@ def start_server(app: App, port: int = 0) -> tuple[ThreadingHTTPServer, str]:
 
 
 class _JsApi:
-    """Exposed to the page as window.pywebview.api (desktop window only)."""
+    """Exposed to the page as window.pywebview.api (desktop window only).
+
+    pywebview walks every PUBLIC attribute of this object recursively when the
+    page loads. Holding the Window (a tree of .NET WinForms objects on
+    Windows) or a Path in a public attribute made that walk hang the app
+    ("Not Responding"). Keep all state in underscore attributes; only methods
+    may be public. tests/test_gui_api.py enforces this.
+    """
 
     def __init__(self, folder: Path):
-        self.folder = folder
-        self.window = None
+        self._folder = folder
+        self._window = None
 
     def save_file(self, name: str, text: str) -> str:
         import webview
-        res = self.window.create_file_dialog(
-            webview.SAVE_DIALOG, directory=str(self.folder), save_filename=name)
+        save = getattr(getattr(webview, "FileDialog", None), "SAVE", None)
+        if save is None:                      # pywebview < 5
+            save = webview.SAVE_DIALOG
+        res = self._window.create_file_dialog(
+            save, directory=str(self._folder), save_filename=name)
         if not res:
             return ""
         path = res if isinstance(res, str) else res[0]
@@ -188,9 +198,9 @@ def run(mode: str = "car", host: str | None = None, bind: str = "",
             threading.Event().wait()
         else:
             api = _JsApi(app.folder)
-            api.window = webview.create_window(
+            api._window = webview.create_window(
                 "K-Tech Service Manager", url, js_api=api, width=1440, height=900,
-                min_size=(900, 640), background_color="#0d0f12")
+                min_size=(900, 640), background_color="#0B0A10")
             webview.start()
     except KeyboardInterrupt:
         pass

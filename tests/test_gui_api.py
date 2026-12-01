@@ -84,3 +84,14 @@ def test_http_requires_token(app):
         assert "OIL" in json.loads(urllib.request.urlopen(req).read())["types"]
     finally:
         httpd.shutdown()
+
+
+def test_js_api_exposes_only_methods(tmp_path):
+    """pywebview recursively walks public attributes of js_api on page load;
+    a public Window/Path attribute froze the app on Windows."""
+    import inspect
+    from bmwsvc.gui.server import _JsApi
+    api = _JsApi(tmp_path)
+    api._window = object()
+    public = {n: getattr(api, n) for n in dir(api) if not n.startswith("_")}
+    assert public and all(inspect.ismethod(v) for v in public.values()), public
