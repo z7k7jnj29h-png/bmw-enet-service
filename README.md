@@ -24,7 +24,10 @@ opens its own window (uses Microsoft Edge WebView2, built into Windows 10/11).
   service history arrives once the head unit jobs are mapped (phase 2-4).
 - Backups, the audit log and captures go to `Documents\bmwsvc\`.
 
-To make a release: push a tag like `v0.2.0`; the workflow attaches the exe.
+Releases are automatic: bump `version` in `pyproject.toml` and merge to
+`main`; CI builds the exe, tags `vX.Y.Z` and publishes the release with
+`bmwsvc.exe` attached. Latest download:
+https://github.com/z7k7jnj29h-png/bmw-enet-service/releases/latest
 
 ## Develop (Windows)
 

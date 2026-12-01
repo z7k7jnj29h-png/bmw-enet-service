@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bmwsvc"
-version = "0.2.0"
+version = "0.2.1"
 description = "Local BMW F/G-series service history tool over ENET (HSFZ)"
 requires-python = ">=3.10"
 dependencies = []
