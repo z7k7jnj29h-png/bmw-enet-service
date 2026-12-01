@@ -7,17 +7,27 @@ data. Treat anything here as a label, never as proof an ECU exists.
 
 F2X_EXPECTED = {
     0x01: "ACSM (airbag)",
-    0x10: "ZGW (central gateway, in FEM)",
-    0x12: "DME/DDE (engine)",
+    0x10: "ZGW (central gateway, in FEM) - VIN source",
+    0x12: "DDE (diesel engine)",
+    0x17: "seen on test F21 (name unconfirmed)",
     0x18: "EGS (gearbox)",
+    0x1C: "seen on test F21 (name unconfirmed)",
     0x29: "DSC",
     0x30: "EPS (steering)",
     0x40: "FEM_BODY (front electronics, vehicle order master)",
     0x56: "FZD (roof)",
     0x60: "KOMBI (instrument cluster, CBS master)",
-    0x63: "Head unit (NBT on the test F21 - confirm; service history)",
+    0x61: "seen on test F21 (name unconfirmed)",
+    0x63: "Head unit NBT (service history; VIN not coded on test car)",
+    0x67: "seen on test F21 (name unconfirmed)",
+    0x72: "seen on test F21 (name unconfirmed)",
     0x78: "IHKA (climate)",
 }
+
+# Modules that answered ISTA's identification on the test F21 116d (2014),
+# research/captures/01_connect.pcapng.
+F21_TEST_CAR = (0x01, 0x10, 0x12, 0x17, 0x1C, 0x29, 0x30, 0x40, 0x56,
+                0x60, 0x61, 0x63, 0x67, 0x72, 0x78)
 
 # Where the data lives (from public documentation, see docs/RESEARCH.md):
 # - Service history entries: head unit (NBT / NBT EVO). Commercial tools

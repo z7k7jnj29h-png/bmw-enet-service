@@ -117,6 +117,13 @@ def cmd_sim(args) -> int:
     return 0
 
 
+def cmd_decode(args) -> int:
+    from .capture import report
+    with open(args.file, "rb") as fh:
+        print(report(fh.read(), ecu=args.ecu, full=args.full))
+    return 0
+
+
 def cmd_gui(args) -> int:
     from .gui.server import run
     run(mode="demo" if args.demo else "car", host=args.host, bind=args.bind,
@@ -169,6 +176,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("ecu", type=_int)
     sp.add_argument("hex", help='request bytes, e.g. "22 F1 90"')
     sp.set_defaults(func=cmd_raw)
+
+    sp = sub.add_parser("decode", help="decode HSFZ traffic in a Wireshark capture")
+    sp.add_argument("file", help=".pcapng or .pcap file")
+    sp.add_argument("--ecu", type=_int, help="show the exchange log for one module (hex)")
+    sp.add_argument("--full", action="store_true", help="full exchange log, no truncation")
+    sp.set_defaults(func=cmd_decode)
 
     sp = sub.add_parser("gui", help="open the service manager window")
     sp.add_argument("--demo", action="store_true", help="start in demo mode")

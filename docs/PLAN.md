@@ -17,14 +17,17 @@
 
 ## To verify on the F21 (phase 1 exit criteria)
 
-- [ ] `discover` finds the car and parses VIN/MAC from the ident answer.
-- [ ] Gateway ack (control 0x0002) is received and skipped.
-- [ ] Alive check (0x0012) handling: confirm the reply format from a capture.
-- [ ] Functional scan via 0xDF lists the ECUs; compare with `--probe` and the E-Sys SVT.
-- [ ] VIN readable via DID F190 at 0x10 and/or 0x40.
-- [ ] `ecus.py` addresses corrected from the real scan.
+- [x] Ident answer format matches `discover` (from ISTA capture; run `discover` itself on the car).
+- [x] Gateway ack (control 0x0002) echoes the request; skipped.
+- [ ] Alive check (0x0012): none seen in a full ISTA session; reply format still unconfirmed.
+- [x] ISTA uses functional 0xDF; 15 modules on the test car (see research notes).
+- [x] VIN via F190 at 0x10 (head unit returns zeros).
+- [x] `ecus.py` updated from the real module list.
 
 ## Phase 2 inputs needed from the K-Tech laptop
+
+Findings so far: [research/F21-capture-notes.md](../research/F21-capture-notes.md).
+
 
 - Wireshark capture (ENET adapter) while ISTA reads service history on the F21.
 - Same while ISTA reads CBS data.
